@@ -1,0 +1,18 @@
+name: SSH-VPS-Tmate
+on: 
+  workflow_dispatch: # يتيح لك تشغيل السيرفر يدوياً بالضغط على زر
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Setup Tmate Session
+      uses: mxschmitt/action-tmate@v3
+      with:
+        # إذا أردت أن ينتهي السيرفر بمجرد إغلاق الاتصال، اتركها false
+        # إذا أردت استمرار السيرفر حتى لو فصلت، اجعلها true (لمدة 6 ساعات كحد أقصى)
+        detached: false 
+        
